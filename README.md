@@ -53,8 +53,10 @@ Progress:
 
 # Week 4/5/6 - VR Modeling System Implementation 
 **(9th to 30th November)**
+[Week 4/5/6 Progress Video](https://drive.google.com/file/d/1_xbUi-xEe8X2gY9ccwyD4iSuRWvgzFo1/view?usp=sharing) 
 
 Progress:
+
 **Before Presentation: (9th to 23rd November)**
 
 - Implemented Model Menu Tools: Brush and Eraser tools with continuous stroke, Select, Move, Rotate, Scale
