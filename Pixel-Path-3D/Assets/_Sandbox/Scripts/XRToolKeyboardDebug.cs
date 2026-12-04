@@ -46,7 +46,7 @@ public class XRToolKeyboardDebug : MonoBehaviour
             if (keyboard.digit7Key.wasPressedThisFrame)
             {
                 Debug.Log($"[COLOR DEBUG] 7 pressed | Manager={colorManager != null}");
-                if (colorManager != null) colorManager.SetColor(Color.red);
+                colorManager.SetColor(Color.red);
             }
             if (keyboard.digit8Key.wasPressedThisFrame) colorManager.SetColor(new Color32(77, 204, 128, 255));
             if (keyboard.digit9Key.wasPressedThisFrame) colorManager.SetColor(new Color32(85, 157, 255, 255));
@@ -61,11 +61,11 @@ public class XRToolKeyboardDebug : MonoBehaviour
         if (keyboard.numpadMinusKey.wasPressedThisFrame && undoRedoManager != null) { undoRedoManager.Undo(); LogExecuted("Undo"); }
         if (keyboard.numpadPlusKey.wasPressedThisFrame && undoRedoManager != null) { undoRedoManager.Redo(); LogExecuted("Redo"); }
         if (!shift) return;
-        if (keyboard.f9Key.wasPressedThisFrame && modelingSettings != null) modelingSettings.SetSnapToGrid();
-        if (keyboard.f10Key.wasPressedThisFrame && modelingSettings != null) modelingSettings.SetFreePlacement();
-        if (keyboard.fKey.wasPressedThisFrame) { LogAction("Paint Selected", paintTool != null && paintTool.PaintSelected()); }
+        if (keyboard.f9Key.wasPressedThisFrame && modelingSettings != null) { modelingSettings.SetSnapToGrid(); LogExecuted("Snap Mode"); }
+        if (keyboard.f10Key.wasPressedThisFrame && modelingSettings != null) { modelingSettings.SetFreePlacement(); LogExecuted("Free Mode"); }
+        if (keyboard.fKey.wasPressedThisFrame) LogAction("Paint Selected", paintTool != null && paintTool.PaintSelected());
 
-        if (keyboard.pKey.wasPressedThisFrame) { ActivateTool(HandTool.ColorPicker); }
+        if (keyboard.pKey.wasPressedThisFrame) ActivateTool(HandTool.ColorPicker);
         if (keyboard.aKey.wasPressedThisFrame)
         {
             if (hsvAddToPalette != null)
@@ -73,14 +73,14 @@ public class XRToolKeyboardDebug : MonoBehaviour
                 hsvAddToPalette.AddColor();
                 LogExecuted("HSV Add To Palette");
             }
-            else { Debug.LogWarning("[HSV DEBUG] HSVAddToPalette is not assigned!", this); }
+            else Debug.LogWarning("[HSV DEBUG] HSVAddToPalette is not assigned!", this);
         }
-        if (keyboard.jKey.wasPressedThisFrame && customPagination != null)
+        if (keyboard.pageUpKey.wasPressedThisFrame && customPagination != null)
         {
             customPagination.PreviousPage();
             LogExecuted("Custom Palette - Previous Page");
         }
-        if (keyboard.lKey.wasPressedThisFrame && customPagination != null)
+        if (keyboard.pageDownKey.wasPressedThisFrame && customPagination != null)
         {
             customPagination.NextPage();
             LogExecuted("Custom Palette - Next Page");
@@ -116,8 +116,8 @@ public class XRToolKeyboardDebug : MonoBehaviour
                 if (moveTool == null) break;
                 if (keyboard.iKey.wasPressedThisFrame) LogAction("Move Forward", moveTool.MoveForward());
                 if (keyboard.kKey.wasPressedThisFrame) LogAction("Move Backward", moveTool.MoveBackward());
-                if (!shift && keyboard.jKey.wasPressedThisFrame) LogAction("Move Left", moveTool.MoveLeft());
-                if (!shift && keyboard.lKey.wasPressedThisFrame) LogAction("Move Right", moveTool.MoveRight());
+                if (keyboard.jKey.wasPressedThisFrame) LogAction("Move Left", moveTool.MoveLeft());
+                if (keyboard.lKey.wasPressedThisFrame) LogAction("Move Right", moveTool.MoveRight());
                 if (keyboard.uKey.wasPressedThisFrame) LogAction("Move Up", moveTool.MoveUp());
                 if (keyboard.oKey.wasPressedThisFrame) LogAction("Move Down", moveTool.MoveDown());
                 break;
@@ -126,7 +126,7 @@ public class XRToolKeyboardDebug : MonoBehaviour
                 if (rotateTool == null) break;
                 if (keyboard.rKey.wasPressedThisFrame) LogAction("Rotate X", rotateTool.RotateX());
                 if (keyboard.tKey.wasPressedThisFrame) LogAction("Rotate Y", rotateTool.RotateY());
-                if (keyboard.pKey.wasPressedThisFrame) LogAction("Rotate Z", rotateTool.RotateZ());
+                if (keyboard.zKey.wasPressedThisFrame) LogAction("Rotate Z", rotateTool.RotateZ());
                 break;
 
             case HandTool.Scale:
