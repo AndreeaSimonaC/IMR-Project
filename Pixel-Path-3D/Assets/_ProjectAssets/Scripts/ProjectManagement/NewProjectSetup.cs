@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,6 +7,7 @@ public class NewProjectSetup : MonoBehaviour
     [SerializeField] private NumberStepper heightStepper;
     [SerializeField] private NumberStepper lengthStepper;
     [SerializeField] private string modelingScene = "Modeling_Main";
+    [SerializeField] private MenuNavigation menuNavigation;
     private const int MaxDimension = 64;
 
     public void StartProject()
@@ -34,6 +34,14 @@ public class NewProjectSetup : MonoBehaviour
             return;
         }
         ProjectSettings.SetDimensions(width, height, length);
+        
+        string name = menuNavigation != null ? menuNavigation.GetPendingProjectName() : "";
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Debug.LogWarning("[NewProjectSetup] Project name is missing.");
+            return;
+        }
+        ProjectSession.BeginNewProject(name);
         Debug.Log($"Starting project: {width} x {height} x {length}");
         SceneManager.LoadScene(modelingScene);
     }

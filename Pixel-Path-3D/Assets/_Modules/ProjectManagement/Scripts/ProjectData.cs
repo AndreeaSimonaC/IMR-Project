@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,10 +10,12 @@ public class ProjectData
     public string projectId;
     public string projectName;
     public string savedAtUtc;
+    public int width = 32;
+    public int height = 32;
+    public int length = 32;
 
     public List<VoxelData> snapVoxels = new();
     public List<VoxelObjectData> freeObjects = new();
-
     public List<SnapGroupData> snapGroups = new();
     public List<FreeGroupData> freeGroups = new();
 }

@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -24,12 +23,14 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
     private string GetProjectPath(string id)
     {
-        if (!Guid.TryParseExact(id, "N", out _))
-            throw new ArgumentException("Invalid project ID.");
-
+        if (!Guid.TryParseExact(id, "N", out _)) throw new ArgumentException("Invalid project ID.");
         return Path.Combine(ProjectsDirectory, id, "project.pxp");
     }
-
+    private void Start()
+    {
+        if (ProjectSession.IsNewProject) { CreateNewProject(ProjectSession.ProjectName); }
+        else if (ProjectSession.HasProject) { LoadProject(ProjectSession.ProjectId); }
+    }
     private bool Ready()
     {
         if (voxelModel != null && objectManager != null && groupManager != null) return true;
@@ -37,14 +38,22 @@ public class ProjectSaveLoadManager : MonoBehaviour
         return false;
     }
 
-    public void SaveProject()
+    public void SaveProject() { TrySaveProject(); }
+    public bool TrySaveProject()
     {
         try
         {
             string path = SaveToFile();
-            if (path != null) Debug.Log($"[ProjectSaveLoad] Saved: {path}", this);
+            if (path == null) return false;
+            ProjectSession.SetProject(projectId, projectName);
+            Debug.Log($"[ProjectSaveLoad] Saved: {path}", this);
+            return true;
         }
-        catch (Exception ex) { Debug.LogError($"[ProjectSaveLoad] Save failed: {ex}", this); }
+        catch (System.Exception ex)
+        {
+            Debug.LogError($"[ProjectSaveLoad] Save failed: {ex}", this);
+            return false;
+        }
     }
 
     private string SaveToFile()
@@ -71,7 +80,10 @@ public class ProjectSaveLoadManager : MonoBehaviour
         {
             projectId = projectId,
             projectName = projectName,
-            savedAtUtc = DateTime.UtcNow.ToString("o")
+            savedAtUtc = DateTime.UtcNow.ToString("o"),
+            width = ProjectSettings.Width,
+            height = ProjectSettings.Height,
+            length = ProjectSettings.Length
         };
 
         foreach (var voxel in voxelModel.Voxels)
@@ -194,15 +206,12 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
         foreach (VoxelObjectData obj in data.freeObjects)
         {
-            if (obj == null || string.IsNullOrEmpty(obj.objectId) || !ids.Add(obj.objectId) || obj.voxels == null)
-                throw new InvalidDataException("Invalid Free object.");
-
+            if (obj == null || string.IsNullOrEmpty(obj.objectId) || !ids.Add(obj.objectId) || obj.voxels == null) throw new InvalidDataException("Invalid Free object.");
             HashSet<Vector3Int> localCells = new();
 
             foreach (VoxelData voxel in obj.voxels)
             {
-                if (voxel == null || !localCells.Add(voxel.position))
-                    throw new InvalidDataException("Invalid or duplicate Free voxel.");
+                if (voxel == null || !localCells.Add(voxel.position)) throw new InvalidDataException("Invalid or duplicate Free voxel.");
             }
         }
 
@@ -216,20 +225,17 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
             foreach (Vector3Int cell in group.cells)
             {
-                if (!cells.Contains(cell) || !groupedCells.Add(cell))
-                    throw new InvalidDataException("Invalid Snap group membership.");
+                if (!cells.Contains(cell) || !groupedCells.Add(cell)) throw new InvalidDataException("Invalid Snap group membership.");
             }
         }
 
         foreach (FreeGroupData group in data.freeGroups)
         {
-            if (group == null || group.groupId < 1 || group.objectIds == null || group.objectIds.Count < 2)
-                throw new InvalidDataException("Invalid Free group.");
+            if (group == null || group.groupId < 1 || group.objectIds == null || group.objectIds.Count < 2) throw new InvalidDataException("Invalid Free group.");
 
             foreach (string id in group.objectIds)
             {
-                if (!ids.Contains(id) || !groupedObjects.Add(id))
-                    throw new InvalidDataException("Invalid Free group membership.");
+                if (!ids.Contains(id) || !groupedObjects.Add(id)) throw new InvalidDataException("Invalid Free group membership.");
             }
         }
 
@@ -237,12 +243,10 @@ public class ProjectSaveLoadManager : MonoBehaviour
         HashSet<int> freeGroupIds = new();
 
         foreach (SnapGroupData group in data.snapGroups)
-            if (!snapGroupIds.Add(group.groupId))
-                throw new InvalidDataException("Duplicate Snap group ID.");
+            if (!snapGroupIds.Add(group.groupId)) throw new InvalidDataException("Duplicate Snap group ID.");
 
         foreach (FreeGroupData group in data.freeGroups)
-            if (!freeGroupIds.Add(group.groupId))
-                throw new InvalidDataException("Duplicate Free group ID.");
+            if (!freeGroupIds.Add(group.groupId)) throw new InvalidDataException("Duplicate Free group ID.");
     }
 
     private void ClearWorkspace()
@@ -273,12 +277,15 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
     private void RestoreProject(ProjectData data)
     {
+        int width = data.width > 0 ? data.width : 32;
+        int height = data.height > 0 ? data.height : 32;
+        int length = data.length > 0 ? data.length : 32;
+        ProjectSettings.SetDimensions(width, height, length);
         ClearWorkspace();
 
         foreach (VoxelData voxel in data.snapVoxels)
         {
-            if (!voxelModel.AddVoxel(voxel.position, voxel.color))
-                throw new InvalidOperationException("Failed to restore Snap voxel.");
+            if (!voxelModel.AddVoxel(voxel.position, voxel.color)) throw new InvalidOperationException("Failed to restore Snap voxel.");
         }
 
         Dictionary<string, VoxelObject> restoredObjects = new();
@@ -287,8 +294,7 @@ public class ProjectSaveLoadManager : MonoBehaviour
         {
             VoxelObject obj = objectManager.CreateObject(saved.objectName, saved.position);
 
-            if (obj == null || obj.Model == null)
-                throw new InvalidOperationException("Failed to create Free object.");
+            if (obj == null || obj.Model == null) throw new InvalidOperationException("Failed to create Free object.");
 
             obj.RestoreObjectId(saved.objectId);
             obj.transform.position = saved.position;
@@ -297,8 +303,7 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
             foreach (VoxelData voxel in saved.voxels)
             {
-                if (!obj.Model.AddVoxel(voxel.position, voxel.color))
-                    throw new InvalidOperationException("Failed to restore Free voxel.");
+                if (!obj.Model.AddVoxel(voxel.position, voxel.color)) throw new InvalidOperationException("Failed to restore Free voxel.");
             }
 
             restoredObjects.Add(saved.objectId, obj);
@@ -318,9 +323,7 @@ public class ProjectSaveLoadManager : MonoBehaviour
         {
             HashSet<VoxelObject> members = new();
 
-            foreach (string id in group.objectIds)
-                members.Add(restoredObjects[id]);
-
+            foreach (string id in group.objectIds) members.Add(restoredObjects[id]);
             state.ObjectGroups.Add(group.groupId, members);
             maxFreeGroupId = Math.Max(maxFreeGroupId, group.groupId);
         }
@@ -332,7 +335,7 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
         projectId = data.projectId;
         projectName = data.projectName;
-
+        ProjectSession.SetProject(projectId, projectName);
         if (selectionManager != null)
         {
             selectionManager.ClearSelection();
@@ -349,7 +352,7 @@ public class ProjectSaveLoadManager : MonoBehaviour
         ClearWorkspace();
         projectId = Guid.NewGuid().ToString("N");
         projectName = string.IsNullOrWhiteSpace(name) ? "Untitled Project" : name.Trim();
-
+        ProjectSession.SetProject(projectId, projectName);
         Debug.Log($"[ProjectSaveLoad] New project: {projectName}", this);
     }
 
@@ -393,11 +396,9 @@ public class ProjectSaveLoadManager : MonoBehaviour
             if (source == null) return;
 
             string destination = Path.GetFullPath(destinationPath);
-            if (!destination.EndsWith(".pxp", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Export destination must end with .pxp.");
+            if (!destination.EndsWith(".pxp", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Export destination must end with .pxp.");
 
-            if (string.Equals(Path.GetFullPath(source), destination, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Choose a different export path.");
+            if (string.Equals(Path.GetFullPath(source), destination, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Choose a different export path.");
 
             string parent = Path.GetDirectoryName(destination);
             if (!Directory.Exists(parent)) Directory.CreateDirectory(parent);
@@ -416,7 +417,6 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
             ProjectData data = ReadProject(sourcePath);
 
-            // Import creates a new library entry, without overwriting the original.
             data.projectId = Guid.NewGuid().ToString("N");
             data.savedAtUtc = DateTime.UtcNow.ToString("o");
 

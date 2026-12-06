@@ -25,15 +25,28 @@ public class XRToolKeyboardDebug : MonoBehaviour
     [SerializeField] private CustomPalettePagination customPagination;
     [SerializeField] private ModelingSettings modelingSettings;
     [SerializeField] private UndoRedoManager undoRedoManager;
+    [Header("Project Actions")]
+    [SerializeField] private ModelingProjectActions projectActions;
 
     [Header("Debug")]
     [SerializeField] private bool logActions = true;
 
     private void Update()
     {
-        if (toolManager == null || Keyboard.current == null) return;
+        if (Keyboard.current == null) return;
 
         Keyboard keyboard = Keyboard.current;
+
+        if (projectActions != null)
+        {
+            if (keyboard.f6Key.wasPressedThisFrame) { projectActions.Save(); LogExecuted("Project Save"); }
+            if (keyboard.f7Key.wasPressedThisFrame) { projectActions.Animate(); LogExecuted("Project Animate"); }
+            if (keyboard.f8Key.wasPressedThisFrame) { projectActions.Exit(); LogExecuted("Project Exit"); }
+            if (keyboard.f11Key.wasPressedThisFrame) { projectActions.ConfirmYes(); LogExecuted("Project Confirm"); }
+            if (keyboard.f12Key.wasPressedThisFrame) { projectActions.ConfirmNo(); LogExecuted("Project Cancel"); }
+        }
+
+        if (toolManager == null) return;
 
         if (keyboard.digit1Key.wasPressedThisFrame) ActivateTool(HandTool.Brush);
         else if (keyboard.digit2Key.wasPressedThisFrame) ActivateTool(HandTool.Eraser);

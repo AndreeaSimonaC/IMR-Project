@@ -2,47 +2,72 @@ using UnityEngine;
 
 public class MenuNavigation : MonoBehaviour
 {
+    [Header("Panels")]
     [SerializeField] private GameObject getStartedPanel;
     [SerializeField] private GameObject selectModulePanel;
     [SerializeField] private GameObject selectProjectPanel;
     [SerializeField] private GameObject animationSelectionPanel;
+    [SerializeField] private GameObject projectNamePanel;
     [SerializeField] private GameObject userInputCanvasSizes;
+    [SerializeField] private GameObject myProjectsPanel;
 
-    private void Start()
-    {
-        ShowGetStartedPanel();
-    }
+    [Header("Project Browser")]
+    [SerializeField] private ProjectBrowserUI projectBrowser;
+    private string pendingProjectName;
+    private bool browserFromAnimation;
 
-    private void ShowPanel(GameObject panelToShow)
-    {
-        getStartedPanel.SetActive(panelToShow == getStartedPanel);
-        selectModulePanel.SetActive(panelToShow == selectModulePanel);
-        selectProjectPanel.SetActive(panelToShow == selectProjectPanel);
-        animationSelectionPanel.SetActive(panelToShow == animationSelectionPanel);
-        userInputCanvasSizes.SetActive(panelToShow == userInputCanvasSizes);
-    }
+    private void Start() { ShowGetStartedPanel(); }
 
-    public void ShowGetStartedPanel()
+    private void ShowPanel(GameObject panel)
     {
-        ShowPanel(getStartedPanel);
-    }
-
-    public void ShowSelectModulePanel()
-    {
-        ShowPanel(selectModulePanel);
+        if (getStartedPanel != null) getStartedPanel.SetActive(panel == getStartedPanel);
+        if (selectModulePanel != null) selectModulePanel.SetActive(panel == selectModulePanel);
+        if (selectProjectPanel != null) selectProjectPanel.SetActive(panel == selectProjectPanel);
+        if (animationSelectionPanel != null) animationSelectionPanel.SetActive(panel == animationSelectionPanel);
+        if (projectNamePanel != null) projectNamePanel.SetActive(panel == projectNamePanel);
+        if (userInputCanvasSizes != null) userInputCanvasSizes.SetActive(panel == userInputCanvasSizes);
+        if (myProjectsPanel != null) myProjectsPanel.SetActive(panel == myProjectsPanel);
     }
 
-    public void ShowSelectProjectPanel()
+    public void ShowGetStartedPanel() { ShowPanel(getStartedPanel); }
+    public void ShowSelectModulePanel() { ShowPanel(selectModulePanel); }
+    public void ShowSelectProjectPanel() { ShowPanel(selectProjectPanel); }
+    public void ShowAnimationSelectionPanel() { ShowPanel(animationSelectionPanel); }
+
+    public void ShowProjectNamePanel() { ShowPanel(projectNamePanel); }
+
+    public void ShowUserInputCanvasSizes() { ShowPanel(userInputCanvasSizes); }
+
+    public void BackFromCanvasSizes() { ShowProjectNamePanel(); }
+    public void OpenModelingProjects()
     {
-        ShowPanel(selectProjectPanel);
-    }
-    public void ShowAnimationSelectionPanel()
-    {
-        ShowPanel(animationSelectionPanel);
+        if (projectBrowser == null) return;
+
+        browserFromAnimation = false;
+        ShowPanel(myProjectsPanel);
+        projectBrowser.OpenForModeling();
     }
 
-    public void ShowUserInputCanvasSizes()
+    public void OpenAnimationProjects()
     {
-        ShowPanel(userInputCanvasSizes);
+        if (projectBrowser == null) return;
+        browserFromAnimation = true;
+        ShowPanel(myProjectsPanel);
+        projectBrowser.OpenForAnimation();
     }
+
+    public void BackFromMyProjects()
+    {
+        if (projectBrowser != null) projectBrowser.CloseBrowser();
+        if (browserFromAnimation) ShowAnimationSelectionPanel();
+        else ShowSelectProjectPanel();
+    }
+    public void ConfirmProjectName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return;
+        pendingProjectName = name.Trim();
+        Debug.Log($"[MenuNavigation] Project name: {pendingProjectName}");
+        ShowUserInputCanvasSizes();
+    }
+    public string GetPendingProjectName() { return pendingProjectName; }
 }
