@@ -82,3 +82,23 @@ Progress:
 - Implement Save/Load for models
 - Add Import/Export functionality
 - Start working on the Animation module
+
+# Week 7 - Project Management and Menu Navigation
+**(1st to 7th December)**
+[Week 3 Progress Video](tba) 
+
+Progress:
+**Project Creation and Navigation**
+- Improved the navigation flow between module selection, project creation and existing projects
+- Implemented XR keyboard for naming projects
+- Improved menu panels and navigation buttons
+
+**Project Save & Load**
+- Implemented project persistence with local pxp files
+- Added project identifiers
+- Dynamically generated project list, added pagination
+
+**Modeling Workspace**
+- Added Save, Animate and Exit buttons using the decorative books on the studio's shelves
+- Implemented a confirmation panel for transitions between modules/save/exit
+- Automatic save when transitioning from Modeling to Animation module
