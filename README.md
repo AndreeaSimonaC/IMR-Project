@@ -85,7 +85,7 @@ Progress:
 
 # Week 7 - Project Management and Menu Navigation
 **(1st to 7th December)**
-[Week 3 Progress Video](tba) 
+[Video TBA]() 
 
 Progress:
 **Project Creation and Navigation**
