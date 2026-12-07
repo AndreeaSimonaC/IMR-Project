@@ -58,6 +58,7 @@ public class DuplicateTool : MonoBehaviour
             if (source == null || source.Model == null) continue;
             VoxelObject copy = objectManager.CreateObject(source.name + "_Copy", source.transform.position + worldDelta);
             if (copy == null || copy.Model == null) continue;
+            copy.GenerateNewObjectId();
             copy.transform.rotation = source.transform.rotation;
             copy.transform.localScale = source.transform.localScale;
             foreach (var voxel in source.Model.Voxels) { copy.Model.AddVoxel(voxel.Key, voxel.Value); }
