@@ -906,6 +906,31 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1078715569300777278, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
   m_PrefabInstance: {fileID: 2126802231}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &362895340 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4379184352844696714, guid: 8c20cefabfbb8cb49bdb7122987860a5, type: 3}
+  m_PrefabInstance: {fileID: 370485301}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &362895344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362895340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 20
 --- !u!1001 &370485301
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1006,6 +1031,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4379184352844696714, guid: 8c20cefabfbb8cb49bdb7122987860a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 362895344}
     - targetCorrespondingSourceObject: {fileID: 4379184352844696714, guid: 8c20cefabfbb8cb49bdb7122987860a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -1212,6 +1240,31 @@ Transform:
   - {fileID: 618366138}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
+--- !u!1 &594414878 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9120005178262152602, guid: db06d0d08faeed245a45edaafcd575f6, type: 3}
+  m_PrefabInstance: {fileID: 1617613968}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &594414882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594414878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 20
 --- !u!1 &618366137
 GameObject:
   m_ObjectHideFlags: 0
@@ -1886,6 +1939,7 @@ GameObject:
   - component: {fileID: 1000437710}
   - component: {fileID: 1000437712}
   - component: {fileID: 1000437711}
+  - component: {fileID: 1000437713}
   m_Layer: 0
   m_Name: SelectAProjectTitle
   m_TagString: Untagged
@@ -2012,6 +2066,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000437709}
   m_CullTransparentMesh: 1
+--- !u!114 &1000437713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000437709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 20
 --- !u!4 &1009538699 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7771101316946760285, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
@@ -2231,6 +2305,7 @@ GameObject:
   - component: {fileID: 1099575108}
   - component: {fileID: 1099575110}
   - component: {fileID: 1099575109}
+  - component: {fileID: 1099575111}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -2357,6 +2432,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1099575107}
   m_CullTransparentMesh: 1
+--- !u!114 &1099575111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099575107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 20
 --- !u!4 &1132562719 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1722844120195055343, guid: 47b09cac83591f34f852a88760be03e1, type: 3}
@@ -3208,6 +3303,9 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 9120005178262152602, guid: db06d0d08faeed245a45edaafcd575f6, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 594414882}
+    - targetCorrespondingSourceObject: {fileID: 9120005178262152602, guid: db06d0d08faeed245a45edaafcd575f6, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: db06d0d08faeed245a45edaafcd575f6, type: 3}
 --- !u!1001 &1621418838
@@ -3493,7 +3591,7 @@ MonoBehaviour:
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
-  m_LayoutPriority: 1
+  m_LayoutPriority: 20
 --- !u!114 &1896922337
 MonoBehaviour:
   m_ObjectHideFlags: 0

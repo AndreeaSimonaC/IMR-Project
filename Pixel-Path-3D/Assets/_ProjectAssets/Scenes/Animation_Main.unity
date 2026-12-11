@@ -445,7 +445,7 @@ Transform:
   m_GameObject: {fileID: 113547273}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.38268343, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: 0, y: 4.34, z: 0}
+  m_LocalPosition: {x: -1.831, y: 4.34, z: -0.123}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -732,13 +732,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1487278949}
     m_Modifications:
+    - target: {fileID: 105495272120443033, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 3678302975688197386, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.061
       objectReference: {fileID: 0}
     - target: {fileID: 5907269375681140209, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
       propertyPath: m_Name
-      value: TimelinePanelMenu (1)
+      value: TimelinePanelMenu
       objectReference: {fileID: 0}
     - target: {fileID: 6535011811588362059, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
       propertyPath: m_LocalScale.x
@@ -793,22 +797,77 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4097128683721234994, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2207704387804565131, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1414723170182943623, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7159898511764639685, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4812282750080363067, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 603534646596113803, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6073802519604695824, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5634963614561885010, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6694831213679792361, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1475759499992183602, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4268364960077661847, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8548636928158616483, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 742806224645699195, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 576039097164683626, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3309495486470112943, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8508275633541578565, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6305673427420395866, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1237908120733815733, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 8508275633541578565, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 526885000648605283, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 2207704387804565131, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 641529996595984852, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 603534646596113803, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 9067334644467223959, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 218896576095908924, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7760540323726037312, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7512775479029526164, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 75852e0832d11a6488b3e6e3a148b1dc, type: 3}
@@ -7344,7 +7403,7 @@ Transform:
   m_GameObject: {fileID: 1564654339}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.38268343, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: 0, y: 4.12, z: 0}
+  m_LocalPosition: {x: -1.831, y: 4.12, z: -0.122999996}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
