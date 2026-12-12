@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5081294835019421587}
   - component: {fileID: 4786474247074114767}
   - component: {fileID: 1423027099149231011}
+  - component: {fileID: 2045161372280879787}
   m_Layer: 0
   m_Name: ClipListItem
   m_TagString: Untagged
@@ -166,6 +167,22 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 0
       m_PokeAngleThreshold: 45
     m_Variable: {fileID: 0}
+--- !u!114 &2045161372280879787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804338614602311660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa3ab2e9551007841bd7c04742d8f74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationClipItemUI
+  nameText: {fileID: 0}
+  interactable: {fileID: 0}
+  defaultTextColor: {r: 1, g: 1, b: 1, a: 1}
+  selectedTextColor: {r: 1, g: 0.4, b: 0.85, a: 1}
 --- !u!1 &6087670855165791998
 GameObject:
   m_ObjectHideFlags: 0
