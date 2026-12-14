@@ -16,7 +16,7 @@ The application includes two main modules:
 The homework assignments are in separate tabs, as well as a Prompts tab with the main help AI provided, along with the link to the full AI conversation.
 
 # Week 1 - Unity XR Setup 
-**(19th to 26th October)**
+**(19th to 26th October)**  
 Progress:
 - Created the Unity 6.3 LTS project
 - Configured Android and OpenXR for Meta Quest 2
@@ -26,7 +26,7 @@ Progress:
 - Tested grabbing and moving 3D objects using simulated hands.
 
 # Week 2 - VR Studio Grayboxing 
-**(26th October to 2nd November)**
+**(26th October to 2nd November)**  
 Progress:
 - Created the VR studio graybox environment in Blender
 - Modeled and imported the central platform and basic decorations
@@ -36,8 +36,8 @@ Progress:
 - Placeholders for panels
 
 # Week 3 - VR Interaction and Modeling UI 
-**(2nd to 9th November)**
-[Week 3 Progress Video](https://drive.google.com/file/d/1OEKU9wQCgUB6bQ6NzdTVISoHyJ52vTJW/view?usp=sharing) 
+**(2nd to 9th November)**  
+[Week 3 Progress Video](https://drive.google.com/file/d/1OEKU9wQCgUB6bQ6NzdTVISoHyJ52vTJW/view?usp=sharing)  
 
 Progress:
 - Updated XR Interaction Toolkit and XR Hands samples
@@ -52,10 +52,10 @@ Progress:
 - Organized the hand menu hierarchy for future tool functionality
 
 # Week 4/5/6 - VR Modeling System Implementation 
-**(9th to 30th November)**
-[Week 4/5/6 Progress Video](https://drive.google.com/file/d/1_xbUi-xEe8X2gY9ccwyD4iSuRWvgzFo1/view?usp=sharing) 
+**(9th to 30th November)**  
+[Week 4/5/6 Progress Video](https://drive.google.com/file/d/1_xbUi-xEe8X2gY9ccwyD4iSuRWvgzFo1/view?usp=sharing)  
 
-Progress:
+Progress:  
 
 **Before Presentation: (9th to 23rd November)**
 
@@ -64,7 +64,7 @@ Progress:
 - Implemented Color Menu Tools: Paint, Color Palette and Color Picker
 - Added HSV color selection, custom palettes and palette pagination
 - Added visual feedback for selected tools and interactive buttons
-- Connected modeling tools to hand tracking gestures and interactive VR menus
+- Connected modeling tools to hand tracking gestures and interactive VR menus  
 
 **After Presentation: (23rd to 30th November)**
 - Added Snap and Free placement modes
@@ -75,7 +75,7 @@ Progress:
 - Added continuous drawing for Brush in Free Placement mode
 - Implemented Undo/Redo for the modeling tools
 - Added Undo/Redo buttons on the right forearm
-- Added keyboard shortcuts to debug easier
+- Added keyboard shortcuts to debug easier  
 
 **Next Steps:**
 - Need to create menus for save and load projects
@@ -84,32 +84,32 @@ Progress:
 - Start working on the Animation module
 
 # Week 7 - Project Management and Menu Navigation
-**(1st to 7th December)**
-[Week 7 Progress Video](https://drive.google.com/file/d/1FWgFDkbScmyalpZV48VBgCn53OlIc8g2/view?usp=sharing) 
+**(1st to 7th December)**  
+[Week 7 Progress Video](https://drive.google.com/file/d/1FWgFDkbScmyalpZV48VBgCn53OlIc8g2/view?usp=sharing)  
 
 Progress:
 **Project Creation and Navigation**
 - Improved the navigation flow between module selection, project creation and existing projects
 - Implemented XR keyboard for naming projects
-- Improved menu panels and navigation buttons
+- Improved menu panels and navigation buttons  
 
 **Project Save & Load**
 - Implemented project persistence with local pxp files
 - Added project identifiers
-- Dynamically generated project list, added pagination
+- Dynamically generated project list, added pagination  
 
 **Modeling Workspace**
 - Added Save, Animate and Exit buttons using the decorative books on the studio's shelves
 - Implemented a confirmation panel for transitions between modules/save/exit
-- Automatic save when transitioning from Modeling to Animation module
+- Automatic save when transitioning from Modeling to Animation module  
 
 
 # Week 8 - Animation Module Implementation
-**(8th to 14th December)**
-[Week 7 Progress Video](https://drive.google.com/file/d/11MtzsaGETNZF8s5Gd5h4zP7qyZuo2XSS/view?usp=sharing) 
-[APK](https://drive.google.com/file/d/1-jcgvE3cADS1lSyRrhAu2UbsqAhh21Dt/view?usp=sharing)
-Progress:
+**(8th to 14th December)**  
+[Week 7 Progress Video](https://drive.google.com/file/d/11MtzsaGETNZF8s5Gd5h4zP7qyZuo2XSS/view?usp=sharing)  
+[APK](https://drive.google.com/file/d/1-jcgvE3cADS1lSyRrhAu2UbsqAhh21Dt/view?usp=sharing)  
 
+Progress:  
 **Animation System, UI**
 - Implemented animation clip management: create, select, rename, duplicate and delete
 - Added keyframe create, select, duplicate and delee
