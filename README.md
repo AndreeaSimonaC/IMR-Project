@@ -128,7 +128,7 @@ Progress:
 - Actually design a model in modeling mode with all the tools
 - Go to animation and test editing individual voxels and groups in Animation mode and creating keyframes for different transformations
 - Add playlist/music
-- Probably won't be able to add other rooms that I wanted (Tutorial room, Color mix lab, Models Gallery) except if I'll be able to generates them with AI..
+- Probably won't be able to add other rooms that I wanted (Tutorial room, Color mix lab, Models Gallery) except if I'll be able to generate them with AI
 - Test the complete application on Meta Quest 2
 
 
