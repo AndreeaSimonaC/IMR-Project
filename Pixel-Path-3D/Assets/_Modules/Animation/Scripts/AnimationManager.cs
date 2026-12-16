@@ -206,7 +206,8 @@ public class AnimationManager : MonoBehaviour
         if (CurrentClip == null) return;
         CurrentClip.keyframes ??= new List<AnimationKeyframeData>();
         AnimationKeyframeData frame = CaptureFrame(CurrentTime);
-
+if (frame.poses.Count == 0)
+    Debug.LogWarning("[Animation] Keyframe has no animatable objects.", this);
         CurrentClip.keyframes.RemoveAll(k => k != null && Mathf.Abs(k.time - CurrentTime) <= TimeTolerance);
         CurrentClip.keyframes.Add(frame);
         SelectedKeyframe = frame;
@@ -216,7 +217,18 @@ public class AnimationManager : MonoBehaviour
 
         Changed?.Invoke();
     }
+    public void AddKeyframeAt(float time)
+    {
+        if (CurrentClip == null)
+        {
+            Debug.LogWarning("[Animation] No active clip.", this);
+            return;
+        }
 
+        IsPlaying = false;
+        CurrentTime = Mathf.Clamp(time, 0f, CurrentClip.duration);
+        AddKeyframe();
+    }
     public void DuplicateSelectedAt(float time)
     {
         if (CurrentClip == null || SelectedKeyframe == null) return;
@@ -282,7 +294,7 @@ public class AnimationManager : MonoBehaviour
         duplicate.time = newTime;
         CurrentClip.keyframes.Add(duplicate);
         CurrentClip.SortKeyframes();
-
+        SelectedKeyframe = duplicate;
         Scrub(newTime);
     }
 
@@ -467,6 +479,7 @@ public class AnimationManager : MonoBehaviour
     public void ImportData(AnimationProjectData data)
     {
         IsPlaying = false;
+        SelectedKeyframe = null;
         project = data == null ? new AnimationProjectData() : JsonUtility.FromJson<AnimationProjectData>(JsonUtility.ToJson(data));
         EnsureProject();
         CurrentClip = project.FindClip(project.selectedClipId);
@@ -564,5 +577,32 @@ public class AnimationManager : MonoBehaviour
         target.localPosition = pose.localPosition;
         target.localRotation = pose.localRotation;
         target.localScale = pose.localScale;
+    }
+
+    public bool TryGetInitialPose(string objectId, out AnimationObjectPose pose)
+    {
+        foreach (var pair in initialPoses)
+        {
+            if (pair.Key == null || pair.Key.ObjectId != objectId) continue;
+
+            pose = pair.Value;
+            return true;
+        }
+
+        pose = null;
+        return false;
+    }
+    public void RefreshInitialPose(AnimationTarget target)
+    {
+        if (target == null || string.IsNullOrEmpty(target.ObjectId)) return;
+
+        Transform t = target.transform;
+        initialPoses[target] = new AnimationObjectPose
+        {
+            objectId = target.ObjectId,
+            localPosition = t.localPosition,
+            localRotation = t.localRotation,
+            localScale = t.localScale
+        };
     }
 }

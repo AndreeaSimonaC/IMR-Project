@@ -160,8 +160,7 @@ public class AnimationTimelineScrubber : MonoBehaviour
             {
                 int before = manager.CurrentClip.keyframes.Count;
 
-                manager.Scrub(time);
-                manager.AddKeyframe();
+                manager.AddKeyframeAt(time);
 
                 int after = manager.CurrentClip.keyframes.Count;
                 if (after > before) Log($"KEYFRAME ADDED | Time: {time:0.00}s | Total: {after}");

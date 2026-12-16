@@ -20,7 +20,8 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
     public string ProjectId => projectId;
     public string ProjectName => projectName;
-
+    [Header("Animation (Optional)")]
+    [SerializeField] private AnimationManager animationManager;
     private string GetProjectPath(string id)
     {
         if (!Guid.TryParseExact(id, "N", out _)) throw new ArgumentException("Invalid project ID.");
@@ -28,8 +29,8 @@ public class ProjectSaveLoadManager : MonoBehaviour
     }
     private void Start()
     {
-        if (ProjectSession.IsNewProject) { CreateNewProject(ProjectSession.ProjectName); }
-        else if (ProjectSession.HasProject) { LoadProject(ProjectSession.ProjectId); }
+        if (ProjectSession.IsNewProject) CreateNewProject(ProjectSession.ProjectName);
+        else if (ProjectSession.HasProject) LoadProject(ProjectSession.ProjectId);
     }
     private bool Ready()
     {
@@ -56,18 +57,63 @@ public class ProjectSaveLoadManager : MonoBehaviour
         }
     }
 
+
     private string SaveToFile()
     {
+        if (animationManager != null && string.IsNullOrEmpty(projectId))
+    throw new InvalidOperationException("No animation project loaded.");
+
         ProjectData data = CaptureProject();
         if (data == null) return null;
 
         string path = GetProjectPath(data.projectId);
+
+        if (animationManager != null && !File.Exists(path))
+            throw new FileNotFoundException("Animation project file missing.", path);
+
         Directory.CreateDirectory(Path.GetDirectoryName(path));
 
-        string json = JsonUtility.ToJson(data, true);
-        File.WriteAllText(path, json);
+
+        if (File.Exists(path))
+        {
+            ProjectData existing = ReadProject(path);
+
+            if (animationManager == null)
+            {
+                data.animations = existing.animations;
+            }
+        }
+
+        if (animationManager != null)
+        {
+            foreach (VoxelObjectData obj in data.freeObjects)
+            {
+                if (!animationManager.TryGetInitialPose(obj.objectId, out AnimationObjectPose pose))
+                    throw new InvalidOperationException($"Missing initial pose: {obj.objectId}");
+
+                // Animation poses use local transforms.
+                // Object persistence stores world position/rotation.
+                VoxelObject runtime = null;
+                foreach (VoxelObject item in objectManager.Objects)
+                {
+                    if (item != null && item.ObjectId == obj.objectId) { runtime = item; break; }
+                }
+
+                if (runtime == null) throw new InvalidOperationException($"Missing object: {obj.objectId}");
+
+                Transform parent = runtime.transform.parent;
+                obj.position = parent != null ? parent.TransformPoint(pose.localPosition) : pose.localPosition;
+                obj.rotation = parent != null ? parent.rotation * pose.localRotation : pose.localRotation;
+                obj.scale = pose.localScale;
+            }
+
+            data.animations = animationManager.ExportData();
+        }
+
+        File.WriteAllText(path, JsonUtility.ToJson(data, true));
         return path;
     }
+
 
     public ProjectData CaptureProject()
     {
@@ -170,7 +216,13 @@ public class ProjectSaveLoadManager : MonoBehaviour
             ProjectData data = ReadProject(path);
             if (data == null || !Ready()) return;
 
+            if (animationManager != null) animationManager.ClearTargets();
+
             RestoreProject(data);
+
+            if (animationManager != null)
+                animationManager.ImportData(data.animations);
+
             Debug.Log($"[ProjectSaveLoad] Loaded: {data.projectName}", this);
         }
         catch (Exception ex) { Debug.LogError($"[ProjectSaveLoad] Load failed: {ex}", this); }
@@ -180,6 +232,9 @@ public class ProjectSaveLoadManager : MonoBehaviour
     {
         ProjectData data = JsonUtility.FromJson<ProjectData>(File.ReadAllText(path));
         ValidateProject(data);
+
+        if (data.animations == null) data.animations = new AnimationProjectData();
+
         return data;
     }
 
@@ -305,7 +360,15 @@ public class ProjectSaveLoadManager : MonoBehaviour
             {
                 if (!obj.Model.AddVoxel(voxel.position, voxel.color)) throw new InvalidOperationException("Failed to restore Free voxel.");
             }
+            if (animationManager != null)
+            {
+                AnimationTarget target = obj.GetComponent<AnimationTarget>();
+                if (target == null) target = obj.gameObject.AddComponent<AnimationTarget>();
 
+                target.Bind(obj.ObjectId);
+                target.SetManager(animationManager);
+                animationManager.RefreshInitialPose(target);
+            }
             restoredObjects.Add(saved.objectId, obj);
         }
 
@@ -434,4 +497,54 @@ public class ProjectSaveLoadManager : MonoBehaviour
 
     [ContextMenu("Load Current Project (Test)")]
     public void LoadProjectTest() { LoadCurrentProject(); }
+    [ContextMenu("Show Projects Folder")]
+    public void ShowProjectsFolder()
+    {
+        string path = System.IO.Path.Combine(Application.persistentDataPath, "Projects");
+        System.IO.Directory.CreateDirectory(path);
+
+        Debug.Log("[Projects Folder] " + path);
+        Application.OpenURL("file:///" + path.Replace("\\", "/"));
+    }
+
+    public void LoadAnimationProject(string id)
+    {
+        if (animationManager == null)
+        {
+            Debug.LogError("[ProjectSaveLoad] AnimationManager missing.", this);
+            return;
+        }
+
+        LoadProject(id);
+    }
+
+    public bool TrySaveAnimations()
+    {
+        if (animationManager == null) return false;
+        return TrySaveProject();
+    }
+
+    private void OnEnable()
+    {
+        if (objectManager != null)
+            objectManager.OnObjectRegistered += RegisterAnimationObject;
+    }
+
+    private void OnDisable()
+    {
+        if (objectManager != null)
+            objectManager.OnObjectRegistered -= RegisterAnimationObject;
+    }
+
+    private void RegisterAnimationObject(VoxelObject obj)
+    {
+        if (animationManager == null || obj == null || obj.Model == voxelModel) return;
+
+        AnimationTarget target = obj.GetComponent<AnimationTarget>();
+        if (target == null) target = obj.gameObject.AddComponent<AnimationTarget>();
+
+        target.Bind(obj.ObjectId);
+        target.SetManager(animationManager);
+    }
+
 }

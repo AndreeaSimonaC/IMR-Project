@@ -7,23 +7,28 @@ public class AnimationTarget : MonoBehaviour
 
     public string ObjectId => objectId;
     private void OnEnable() { Register(); }
-    public void Bind(string id)
-    {
-        if (string.IsNullOrWhiteSpace(id))
-        {
-            Debug.LogWarning("[AnimationTarget] Invalid object ID.", this);
-            return;
-        }
 
-        objectId = id;
-        Register();
+public void Bind(string id)
+{
+    if (string.IsNullOrWhiteSpace(id))
+    {
+        Debug.LogWarning("[AnimationTarget] Invalid object ID.", this);
+        return;
     }
 
-    public void SetManager(AnimationManager animationManager)
-    {
-        manager = animationManager;
-        Register();
-    }
+    if (manager != null && objectId != id) manager.UnregisterTarget(this);
+    objectId = id;
+    Register();
+}
+
+public void SetManager(AnimationManager animationManager)
+{
+    if (manager != null && manager != animationManager) manager.UnregisterTarget(this);
+    manager = animationManager;
+    Register();
+}
+
+
 
     private void Register()
     {

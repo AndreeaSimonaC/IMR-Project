@@ -3,7 +3,7 @@ using UnityEngine;
 [DefaultExecutionOrder(-400)]
 public class XRInputCoordinator : MonoBehaviour
 {
-    public enum ToolType { None, Brush, Select, Eraser, Move, Rotate, Scale }
+    public enum ToolType { None, Brush, Select, Eraser, Move, Rotate, Scale, Duplicate}
 
     [Header("References")]
     [SerializeField] private ToolManager toolManager;
@@ -65,6 +65,7 @@ public class XRInputCoordinator : MonoBehaviour
             HandTool.Move => ToolType.Move,
             HandTool.Rotate => ToolType.Rotate,
             HandTool.Scale => ToolType.Scale,
+            HandTool.Duplicate => ToolType.Duplicate,
             _ => ToolType.None
         };
 

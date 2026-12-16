@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class VoxelObjectManager : MonoBehaviour
 {
+    public event System.Action<VoxelObject> OnObjectRegistered;
     private readonly List<VoxelObject> objects = new();
     public IReadOnlyList<VoxelObject> Objects => objects;
     public VoxelObject ActiveObject { get; private set; }
@@ -11,6 +12,7 @@ public class VoxelObjectManager : MonoBehaviour
         if (voxelObject == null || objects.Contains(voxelObject)) return false;
         objects.Add(voxelObject);
         if (ActiveObject == null) ActiveObject = voxelObject;
+        OnObjectRegistered?.Invoke(voxelObject);
         return true;
     }
 
