@@ -83,7 +83,7 @@ MeshRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &8397230392127591183
@@ -339,7 +339,7 @@ Transform:
   m_GameObject: {fileID: 8337914936650866660}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.398, z: 0}
+  m_LocalPosition: {x: 0.003, y: 0.398, z: -0}
   m_LocalScale: {x: 0.6, y: 3, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []

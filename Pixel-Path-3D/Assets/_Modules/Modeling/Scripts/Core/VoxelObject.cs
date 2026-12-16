@@ -20,12 +20,25 @@ public class VoxelObject : MonoBehaviour
 
     private void Awake() { EnsureObjectId(); }
     public void EnsureObjectId() { if (string.IsNullOrEmpty(objectId)) objectId = Guid.NewGuid().ToString("N"); }
-    public void GenerateNewObjectId() { objectId = Guid.NewGuid().ToString("N"); }
-    public void RestoreObjectId(string savedId)
+
+public void GenerateNewObjectId()
+{
+    objectId = Guid.NewGuid().ToString("N");
+    GetComponent<AnimationTarget>()?.Bind(objectId);
+}
+
+public void RestoreObjectId(string savedId)
+{
+    if (string.IsNullOrEmpty(savedId))
     {
-        if (string.IsNullOrEmpty(savedId)) { Debug.LogWarning("[VoxelObject] Saved ID is empty.", this); return; }
-        objectId = savedId;
+        Debug.LogWarning("[VoxelObject] Saved ID is empty.", this);
+        return;
     }
+
+    objectId = savedId;
+    GetComponent<AnimationTarget>()?.Bind(objectId);
+}
+
 
     public void Initialize(VoxelModel model)
     {

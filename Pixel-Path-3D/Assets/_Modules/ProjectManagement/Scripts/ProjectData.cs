@@ -18,6 +18,7 @@ public class ProjectData
     public List<VoxelObjectData> freeObjects = new();
     public List<SnapGroupData> snapGroups = new();
     public List<FreeGroupData> freeGroups = new();
+    public AnimationProjectData animations = new();
 }
 
 [Serializable]

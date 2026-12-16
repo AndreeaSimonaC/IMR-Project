@@ -10,6 +10,7 @@ public class VRKeyboard : MonoBehaviour
     [SerializeField] private GameObject keyPrefab;
     [SerializeField] private TMP_InputField targetInput;
     [SerializeField] private GameObject projectNamePanel;
+    [SerializeField] private AnimationManager animationManager;
 
     [Header("Layout")]
     [SerializeField] private float keySpacingX = 0.085f;
@@ -25,10 +26,14 @@ public class VRKeyboard : MonoBehaviour
 
     [Header("Events")]
     [SerializeField] private UnityEvent<string> onSubmitted = new();
+
     private readonly List<GameObject> keys = new();
     private readonly Dictionary<string, TMP_Text> keyLabels = new();
     private bool uppercase = true;
-
+    private bool renameMode;
+    private string renameText;
+    private TMP_Text renameLabel;
+    private bool replaceOnFirstKey;
     private void Start()
     {
         CreateRow("QWERTYUIOP", 0);
@@ -47,9 +52,7 @@ public class VRKeyboard : MonoBehaviour
 
     private void UpdateVisibility()
     {
-        if (projectNamePanel == null) return;
-        bool visible = projectNamePanel.activeInHierarchy;
-
+        bool visible = animationManager != null ? renameMode : projectNamePanel != null && projectNamePanel.activeInHierarchy;
         foreach (GameObject key in keys)
             if (key != null && key.activeSelf != visible) key.SetActive(visible);
     }
@@ -138,11 +141,35 @@ public class VRKeyboard : MonoBehaviour
             pair.Value.text = uppercase ? pair.Key.ToUpperInvariant() : pair.Key.ToLowerInvariant();
         }
     }
+    public void OpenForRename()
+    {
+        if (animationManager == null || animationManager.CurrentClip == null) return;
+
+        string id = animationManager.CurrentClip.clipId;
+        renameLabel = null;
+
+        foreach (var item in FindObjectsByType<AnimationClipItemUI>(FindObjectsSortMode.None))
+        {
+            if (item.ClipId != id) continue;
+            renameLabel = item.NameText;
+            break;
+        }
+
+        if (renameLabel == null)
+        {
+            Debug.LogWarning("[VRKeyboard] Selected clip label not found.");
+            return;
+        }
+
+        renameText = animationManager.CurrentClip.name;
+        replaceOnFirstKey = true;
+        renameMode = true;
+        renameLabel.text = renameText;
+        UpdateVisibility();
+    }
 
     public void PressKey(string key)
     {
-        if (targetInput == null) return;
-
         if (key == "SHIFT")
         {
             uppercase = !uppercase;
@@ -152,29 +179,61 @@ public class VRKeyboard : MonoBehaviour
         }
 
         if (key == "ENTER") { ConfirmInput(); return; }
-        string value = targetInput.text;
 
-        if (key == "BACK") { if (value.Length > 0) value = value.Substring(0, value.Length - 1); }
-        else if (value.Length < maxCharacters)
+        if (renameMode)
         {
-            if (key == "SPACE") value += " ";
-            else value += uppercase ? key.ToUpperInvariant() : key.ToLowerInvariant();
+            string value = renameText;
+            if (replaceOnFirstKey)
+            {
+                if (key != "BACK") value = "";
+                replaceOnFirstKey = false;
+            }
+            if (key == "BACK") { if (value.Length > 0) value = value.Substring(0, value.Length - 1); }
+            else if (value.Length < maxCharacters)
+            {
+                if (key == "SPACE") value += " ";
+                else value += uppercase ? key.ToUpperInvariant() : key.ToLowerInvariant();
+            }
+
+            renameText = value;
+            if (renameLabel != null) renameLabel.text = renameText;
+            return;
         }
-        targetInput.text = value;
+
+        if (targetInput == null) return;
+
+        string input = targetInput.text;
+
+        if (key == "BACK") { if (input.Length > 0) input = input.Substring(0, input.Length - 1); }
+        else if (input.Length < maxCharacters)
+        {
+            if (key == "SPACE") input += " ";
+            else input += uppercase ? key.ToUpperInvariant() : key.ToLowerInvariant();
+        }
+        targetInput.text = input;
     }
 
     private void ConfirmInput()
     {
-        string projectName = GetText();
-        if (string.IsNullOrWhiteSpace(projectName))
+        string value = renameMode ? renameText.Trim() : GetText();
+        if (string.IsNullOrWhiteSpace(value))
         {
-            Debug.LogWarning("[VRKeyboard] Project name cannot be empty.");
+            Debug.LogWarning("[VRKeyboard] Name cannot be empty.");
             return;
         }
-        Debug.Log($"[VRKeyboard] Confirmed project name: {projectName}");
 
-        targetInput.DeactivateInputField();
-        onSubmitted.Invoke(projectName);
+        if (renameMode)
+        {
+            onSubmitted.Invoke(value);
+            renameMode = false;
+            renameLabel = null;
+            UpdateVisibility();
+        }
+        else
+        {
+            targetInput.DeactivateInputField();
+            onSubmitted.Invoke(value);
+        }
     }
 
     public string GetText() { return targetInput != null ? targetInput.text.Trim() : ""; }
